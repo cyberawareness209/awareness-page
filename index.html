@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Awareness</title>
+<style>
+body {
+  background: black;
+  color: red;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+h1 {
+  font-size: 42px;
+  margin-top: 35vh;
+}
+#reveal {
+  display: none;
+  color: white;
+  font-size: 22px;
+}
+</style>
+</head>
+<body>
+<h1>YOU'VE BEEN HACKED!</h1>
+<div id="reveal">
+  <h2>Just kidding! 😄</h2>
+  <p>لم يتم اختراق هاتفك!</p>
+  <p>هذه تجربة توعوية في الأمن السيبراني.</p>
+  <p>فكر قبل أن تمسح أي رمز QR مجهول المصدر.</p>
+</div>
+<script>
+setTimeout(function() {
+  document.getElementById("reveal").style.display = "block";
+}, 10000);
+</script>
+</body>
+</html>
