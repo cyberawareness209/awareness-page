@@ -3,38 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cyber Awareness</title>
+<title>Login</title>
+
 <style>
 body {
-  background: black;
-  color: red;
+  background: #f0f2f5;
   font-family: Arial, sans-serif;
   text-align: center;
-  padding: 20px;
+  padding: 30px;
 }
-h1 {
-  font-size: 42px;
-  margin-top: 35vh;
+.card {
+  background: white;
+  max-width: 350px;
+  margin: 30vh auto;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px #ccc;
+}
+button {
+  background: #1877f2;
+  color: white;
+  border: none;
+  padding: 15px 45px;
+  border-radius: 8px;
+  font-size: 22px;
+  cursor: pointer;
+}
+#warning {
+  color: #ff3333;
+  margin-top: 30vh;
+}
+#warning h1 {
+  font-size: 38px;
 }
 #reveal {
-  display: none;
-  color: white;
+  margin-top: 25vh;
   font-size: 22px;
 }
 </style>
 </head>
+
 <body>
-<h1>YOU'VE BEEN HACKED!</h1>
-<div id="reveal">
-  <h2>Just kidding! 😄</h2>
-  <p>لم يتم اختراق هاتفك!</p>
-  <p>هذه تجربة توعوية في الأمن السيبراني.</p>
-  <p>فكر قبل أن تمسح أي رمز QR مجهول المصدر.</p>
+
+<div class="card" id="login">
+  <button onclick="showWarning()">Log in</button>
 </div>
+
+<div id="warning" hidden>
+  <h1>You've been hacked!</h1>
+  <h1 dir="rtl">لقد تم اختراقك!</h1>
+</div>
+
+<div id="reveal" hidden>
+  <h1>Just kidding! 😄</h1>
+  <p dir="rtl">لم يتم اختراق هاتفك!</p>
+  <p dir="rtl">هذه تجربة توعوية في الأمن السيبراني.</p>
+  <p dir="rtl">تأكد من عنوان الموقع قبل إدخال معلوماتك.</p>
+</div>
+
 <script>
-setTimeout(function() {
-  document.getElementById("reveal").style.display = "block";
-}, 10000);
+function showWarning() {
+  document.getElementById("login").hidden = true;
+  document.getElementById("warning").hidden = false;
+  document.body.style.background = "black";
+
+  setTimeout(function() {
+    document.getElementById("warning").hidden = true;
+    document.body.style.background = "#f0f2f5";
+    document.getElementById("reveal").hidden = false;
+  }, 10000);
+}
 </script>
+
 </body>
 </html>
